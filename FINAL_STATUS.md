@@ -12,6 +12,7 @@ All demo clients/suppliers/tasks/transactions/chats/inbox/campaigns/vacancies de
   - `visa_os_snapshots` sync table created 26 Dec 2026; **end-to-end REST test passed** (GET 200 / POST 201 / read-back / DELETE 204) using the publishable key only
   - App defaults + auto-migration now point to this project; use **Settings → ☁️ Sync to Cloud / Restore** (localStorage still works offline, ₹0)
 - **QA**: Playwright **REAL-OS suite 34/34 PASS** (fresh zero state → add real client/task/transaction → WhatsApp reply → reload persistence), Zentro suite PASS, **0 console errors** (`qa-artifacts/qa_real.py`)
+- **Import Center (v1.2)**: bulk-upload **Excel .xlsx / CSV / text-PDF** for Clients, Suppliers, Agents (→ Suppliers as Agent/Referral Partner), Vacancies, Transactions, Tasks. Auto column-mapping, preview + confirm (nothing saves before confirm), invalid rows skipped, CSV templates downloadable. Pure-JS parsers (XLSX unzip / CSV / PDF Flate text) — tested: `qa_import.py` 22/22 PASS. Scanned PDFs need OCR (use xlsx/csv).
 
 ## 🚀 DEPLOY (public URL) — 1 owner action left
 Vercel connector token is **limited-scope** (`limited:true`, list_projects denied even with correct team) — this cannot be bypassed from here.

@@ -40,6 +40,7 @@
       <button class="nav-btn" data-view="countries"><span>🌍</span> Visa Countries</button>
       <button class="nav-btn" data-view="reports"><span>📊</span> AI Reports</button>
       <button class="nav-btn" data-view="controltower"><span>🤖</span> AI Control Tower <b class="badge" id="approvalBadge">0</b></button>
+      <button class="nav-btn" data-view="import"><span>⬆️</span> Import Center</button>
       <button class="nav-btn" data-view="settings"><span>⚙️</span> Settings &amp; Free AI</button>
     </nav>
     <div class="sidebar-foot">
@@ -399,8 +400,6 @@
           <div class="card-head"><h3>⏰ Outstanding Client Fees</h3><span class="tag">CFO + Sales</span></div>
           <div id="outstandingList"></div>
         </div>
-      </section>
-
       <div class="grid-2">
           <div class="card">
             <div class="card-head"><h3>🧾 Installments Ledger</h3><span class="tag">Per candidate</span></div>
@@ -418,6 +417,7 @@
             <div id="commissionList" style="margin-top:10px"></div>
           </div>
         </div>
+      </section>
       <!-- COUNTRIES -->
       <section class="view" id="view-countries">
         <div class="section-intro card gradient">
@@ -471,6 +471,41 @@
       </section>
 
       <!-- SETTINGS -->
+      <section class="view" id="view-import">
+        <div class="card">
+          <div class="card-head"><h3>⬆ Import Center — Excel / CSV / PDF</h3><span class="tag">Bulk Upload • Free</span></div>
+          <p class="hint" style="margin-top:-4px">Upload <b>clients, suppliers, agents and all data</b> from Excel (.xlsx), CSV or a text-based PDF. <b>Nothing is saved until you preview &amp; confirm.</b> Column names auto-match (Name, Phone, Country, Fee…). Scanned/image PDFs have no text layer — use Excel → <i>Save As</i> .xlsx/.csv, or Excel → Print to PDF (text PDF works).</p>
+          <form id="importForm">
+            <div class="grid2">
+              <label>Import what?
+                <select id="importEntity">
+                  <option value="clients">🧑‍🎓 Clients (CRM)</option>
+                  <option value="suppliers">🤝 Suppliers / Employers</option>
+                  <option value="agents">🕵️ Agents (Referral / Recruitment)</option>
+                  <option value="vacancies">💼 Vacancies / Job Demands</option>
+                  <option value="transactions">💰 Finance Transactions</option>
+                  <option value="tasks">✅ Tasks</option>
+                </select>
+              </label>
+              <label>File (.xlsx / .csv / .pdf)
+                <input type="file" id="importFile" accept=".xlsx,.xlsm,.csv,.txt,.pdf" required>
+              </label>
+            </div>
+            <div class="hint" id="importHint" style="margin:6px 0 2px"></div>
+            <div class="btn-row">
+              <button class="btn btn-primary" type="submit">👁 Preview Import</button>
+              <button class="btn btn-ghost" type="button" id="importTemplateBtn">⬇ Download Template (CSV)</button>
+            </div>
+          </form>
+          <div id="importPreview" style="margin-top:14px"><div class="empty">No file yet — choose a type above, download the template if needed, pick your Excel/CSV/PDF file, then Preview.</div></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>How bulk import works</h3><span class="tag">3 Steps</span></div>
+          <p class="hint">1️⃣ <b>Download the template</b> for your data type (or use your own Excel — headers like Name / Phone / Country / Fee are auto-detected).<br>
+          2️⃣ <b>Upload &amp; Preview</b> — check the first rows, valid/skipped counts and column mapping. Invalid rows (e.g. missing Name) are skipped, never crash the OS.<br>
+          3️⃣ <b>Confirm Import</b> — clients get EC- IDs (+ WhatsApp chats if phone present), agents land in Suppliers as “Agent / Referral Partner”, finances feed your real revenue chart &amp; forecast. Then <b>Settings → ☁️ Sync to Cloud</b> to back everything up free.</p>
+        </div>
+      </section>
       <section class="view" id="view-settings">
         <div class="grid-2">
           <div class="card">
