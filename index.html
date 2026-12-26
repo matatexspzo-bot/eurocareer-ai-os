@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eurocareer AI OS — AI Operating System for Visa Consultancy</title>
+<meta name="description" content="EUROCAREER — Work in Europe. Live in Europe. Connect Now. AI operating system for Europe/Schengen visa consultancy: AI executives, clients, WhatsApp, email, finance and social marketing. Free built-in AI engine.">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+</head>
+<body>
+<div class="app">
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <img class="brand-logo" src="assets/logo.png" alt="Eurocareer logo">
+      <div>
+        <div class="brand-name" id="brandName">Eurocareer AI OS</div>
+        <div class="brand-sub">Work in Europe. Live in Europe.</div>
+      </div>
+    </div>
+    <div class="ai-status">
+      <span class="dot green pulse"></span>
+      <div>
+        <strong>AI Team Online</strong>
+        <small>Built-in Agent Engine • ₹0 credits</small>
+      </div>
+    </div>
+    <nav class="nav" id="mainNav">
+      <button class="nav-btn active" data-view="dashboard"><span>🏠</span> CEO Dashboard</button>
+      <button class="nav-btn" data-view="executives"><span>👔</span> AI Executive Team</button>
+      <button class="nav-btn" data-view="departments"><span>🏢</span> Departments &amp; Staff</button>
+      <button class="nav-btn" data-view="tasks"><span>✅</span> Tasks &amp; Daily Ops <b class="badge" id="taskBadge">0</b></button>
+      <button class="nav-btn" data-view="clients"><span>🧑‍🎓</span> Clients CRM</button>
+      <button class="nav-btn" data-view="suppliers"><span>🤝</span> Employers &amp; Suppliers</button>
+      <button class="nav-btn" data-view="whatsapp"><span>💬</span> WhatsApp Center <b class="badge green" id="waBadge">3</b></button>
+      <button class="nav-btn" data-view="email"><span>📧</span> Email Center</button>
+      <button class="nav-btn" data-view="marketing"><span>📣</span> Marketing &amp; Social</button>
+      <button class="nav-btn" data-view="finance"><span>💰</span> Finance (CFO)</button>
+      <button class="nav-btn" data-view="countries"><span>🌍</span> Visa Countries</button>
+      <button class="nav-btn" data-view="reports"><span>📊</span> AI Reports</button>
+      <button class="nav-btn" data-view="controltower"><span>🤖</span> AI Control Tower <b class="badge" id="approvalBadge">0</b></button>
+      <button class="nav-btn" data-view="settings"><span>⚙️</span> Settings &amp; Free AI</button>
+    </nav>
+    <div class="sidebar-foot">
+      <div class="mini-card">
+        <strong>Today's Focus</strong>
+        <p id="sideFocus">Poland work permits • Germany study/Ausbildung • Schengen visits — file complete docs on time.</p>
+      </div>
+      <div class="social-links">
+        <a href="https://www.instagram.com/eurocareer2016" target="_blank" rel="noopener">📸 Instagram</a>
+        <a href="https://www.facebook.com/share/1EVtU3VxWH/" target="_blank" rel="noopener">👍 Facebook</a>
+        <a href="https://share.google/J38VIJsJKNV3tMjpx" target="_blank" rel="noopener">⭐ Google</a>
+      </div>
+      <small class="muted-light">💬 WhatsApp +48 729 450 193<br>✉️ eurocareerhub@proton.me<br>📍 Generała Władysława Andersa 2, 11-700 Mrągowo, Poland</small>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <header class="topbar">
+      <button class="icon-btn mobile-only" id="menuBtn" aria-label="Menu">☰</button>
+      <div class="topbar-title">
+        <h1 id="viewTitle">CEO Command Center</h1>
+        <p id="viewSub">Good morning! Your AI team is ready. <span id="todayDate"></span></p>
+      </div>
+      <div class="topbar-actions">
+        <div class="search-box"><span>🔍</span><input id="globalSearch" placeholder="Search clients, tasks, suppliers..."></div>
+        <button class="btn btn-ghost" id="briefingBtn">☀️ Morning Briefing</button>
+        <button class="btn btn-primary" id="quickAddBtn">＋ New Client</button>
+      </div>
+    </header>
+
+    <div class="content" id="content">
+
+      <!-- DASHBOARD -->
+      <section class="view active" id="view-dashboard">
+        <div class="zhero">
+          <span class="zplane">✈️</span>
+          <div class="zhero-inner">
+            <div>
+              <h2>Work in Europe.<br>Live in Europe.</h2>
+              <p>Send fast, connect everywhere — your AI executive team, clients, visas and marketing working together in one calm command center.</p>
+              <a class="zpill" href="https://wa.me/48729450193?text=Hello%20Eurocareer!%20I%20want%20free%20counselling%20for%20Europe." target="_blank" rel="noopener">Get Free Counselling</a>
+              <button class="zpill zpill-ghost" onclick="switchView('controltower')">🤖 AI Control Tower</button>
+            </div>
+            <div class="zhero-badge">
+              <div class="big">2026</div><small>Your Europe Partner</small>
+              <div class="zmock">
+                <div class="zm-head">Chats <span style="color:#8ab92e">●</span></div>
+                <div class="zm-row on"><span class="zm-ava"></span> Counselor <span style="margin-left:auto;color:#777">online</span></div>
+                <div class="zm-row"><span class="zm-ava" style="background:#8a6248"></span> Candidate</div>
+                <div class="zm-row"><span class="zm-ava" style="background:#6b4a34"></span> Employer — Poland</div>
+                <div class="zm-bub">Hello! Your Poland work-permit file is progressing ✓</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="kpi-grid" id="kpiGrid"></div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head"><h3>📈 Revenue — Last 6 Months</h3><span class="tag">CFO Live</span></div>
+            <div class="chart" id="revChart"></div>
+            <p class="hint" id="revNote"></p>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>🌍 Visa Pipeline by Country</h3><span class="tag">COO Live</span></div>
+            <div id="pipelineList"></div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head"><h3>👔 Executive Board — Today's Brief</h3><button class="btn btn-small" id="boardBtn">Run Board Meeting</button></div>
+            <div id="boardFeed" class="feed"></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>🎯 Today's Priorities</h3><button class="btn btn-small" id="autoTasksBtn">✨ Auto-Create from Clients</button></div>
+            <div id="todayList"></div>
+          </div>
+        </div>
+        <div class="card" style="border:2px solid #fecaca">
+          <div class="card-head"><h3>🛡️ Owner Approvals Queue</h3><span class="tag" style="background:#fee2e2;color:#991b1b">AI prepares — YOU approve</span></div>
+          <p class="hint" style="margin-top:-6px">Sensitive actions (expenses, legal escalations, ad budgets, commitments) wait here. AI never acts on these without your approval.</p>
+          <div id="approvalsList"></div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head"><h3>💬 Ask Your AI Team</h3><span class="tag">No credits needed</span></div>
+            <div class="ask-row">
+              <select id="askAgent"></select>
+              <input id="askInput" placeholder="e.g. How do I improve Europe work-permit conversions? / Draft a fee reminder">
+              <button class="btn btn-primary" id="askBtn">Ask</button>
+            </div>
+            <div class="quick-asks">
+              <button class="chip" data-q="Give me today's company status report">Company status</button>
+              <button class="chip" data-q="Which clients need urgent follow-up today?">Urgent follow-ups</button>
+              <button class="chip" data-q="Give me a marketing plan for this week">Marketing plan</button>
+              <button class="chip" data-q="What is our financial health and pending fees?">Finance health</button>
+              <button class="chip" data-q="Show all clients who have pending payments">💰 Pending payments</button>
+              <button class="chip" data-q="Which visa applications need immediate attention?">🚨 Urgent applications</button>
+              <button class="chip" data-q="What are the biggest problems in my company today?">⚠️ Biggest problems</button>
+              <button class="chip" data-q="Find recruitment partners for Romania">🤝 Partners: Romania</button>
+            </div>
+            <div id="askAnswer" class="answer-box">Your AI executives will answer here. Try asking about leads, documents, fees, marketing, compliance or hiring.</div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>⚡ Live AI Activity</h3><button class="btn btn-small" id="simulateBtn">▶ Simulate Team Working</button></div>
+            <div id="activityFeed" class="feed"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- EXECUTIVES -->
+      <section class="view" id="view-executives">
+        <div class="section-intro card gradient">
+          <h3>👔 AI Executive Leadership Team</h3>
+          <p>Your virtual C-suite runs strategy, money, operations, technology, marketing, legal and people — 24×7. Click <b>Brief Me</b> to get a department report, or <b>Assign Task</b> to delegate real work into your Task Board.</p>
+        </div>
+        <div class="exec-grid" id="execGrid"></div>
+      </section>
+
+      <!-- DEPARTMENTS -->
+      <section class="view" id="view-departments">
+        <div class="section-intro card gradient">
+          <h3>🏢 Departments, Managers &amp; Core Staff</h3>
+          <p>10 departments • 10 AI managers • 25+ specialist staff agents (Sales, Client Service, Visa Ops, Recruitment, Finance, Marketing, Advertising, Procurement, HR, Admin). Every task can be assigned to a named AI employee.</p>
+        </div>
+        <div class="dept-grid" id="deptGrid"></div>
+      </section>
+
+      <!-- TASKS -->
+      <section class="view" id="view-tasks">
+        <div class="toolbar card">
+          <form id="taskForm" class="inline-form">
+            <input name="title" placeholder="New task — e.g. Call Priya for IELTS scorecard" required>
+            <select name="assignee" id="taskAssignee"></select>
+            <select name="priority"><option>High</option><option selected>Medium</option><option>Low</option></select>
+            <input name="due" type="date">
+            <button class="btn btn-primary">＋ Add Task</button>
+          </form>
+          <div class="toolbar-row">
+            <span class="hint" id="taskSummary"></span>
+            <button class="btn btn-ghost" id="genDailyBtn">✨ Generate Today's AI Plan</button>
+          </div>
+        </div>
+        <div class="kanban" id="kanban"></div>
+      </section>
+
+      <!-- CLIENTS -->
+      <section class="view" id="view-clients">
+        <div class="toolbar card">
+          <form id="clientForm" class="client-form">
+            <input name="name" placeholder="Client full name *" required>
+            <input name="phone" placeholder="WhatsApp no. e.g. 9876543210">
+            <input name="email" placeholder="Email">
+            <select name="country" id="clientCountry"></select>
+            <select name="visaType"><option>Student Visa</option><option>Work Permit</option><option>Visit / Tourist</option><option>PR / Skilled Migration</option><option>Spouse / Dependent</option><option>Business Visa</option></select>
+            <select name="stage"><option>New Enquiry</option><option>Lead Qualification</option><option>Consultation</option><option>Agreement Signed</option><option>Initial Payment</option><option>Documents Requested</option><option>Documents Received</option><option>Document Verification</option><option>Employer / Job Matching</option><option>Application Preparation</option><option>Submitted</option><option>Biometrics / Interview</option><option>Decision Pending</option><option>Approved / Rejected</option><option>Passport Collection</option><option>Completed</option></select>
+            <input name="source" placeholder="Lead source (Instagram/Google/Referral)">
+            <input name="agent" placeholder="Agent / Owner name">
+            <input name="education" placeholder="Education">
+            <select name="priority"><option>Normal</option><option>High</option><option>VIP ⭐</option></select>
+            <input name="fee" type="number" min="0" placeholder="Agreed fee ₹">
+            <input name="paid" type="number" min="0" placeholder="Paid ₹">
+            <button class="btn btn-primary">＋ Add Client</button>
+          </form>
+          <div class="toolbar-row">
+            <input id="clientSearch" placeholder="🔍 Search by name / country / stage...">
+            <select id="clientFilterStage"><option value="">All Stages</option><option>New Enquiry</option><option>Lead Qualification</option><option>Consultation</option><option>Agreement Signed</option><option>Initial Payment</option><option>Documents Requested</option><option>Documents Received</option><option>Document Verification</option><option>Employer / Job Matching</option><option>Application Preparation</option><option>Submitted</option><option>Biometrics / Interview</option><option>Decision Pending</option><option>Approved / Rejected</option><option>Passport Collection</option><option>Completed</option></select>
+            <button class="btn btn-ghost" id="exportClientsBtn">⬇ Export CSV</button>
+          </div>
+        </div>
+        <div class="client-grid" id="clientGrid"></div>
+      </section>
+
+      <!-- SUPPLIERS -->
+      <section class="view" id="view-suppliers">
+        <div class="toolbar card">
+          <form id="supplierForm" class="inline-form">
+            <input name="name" placeholder="Supplier / Partner name *" required>
+            <select name="type"><option>University Partner</option><option>Embassy / VFS</option><option>Airline</option><option>Forex Provider</option><option>Insurance</option><option>Medical / PCC</option><option>Translation</option><option>Exam Prep (IELTS/PTE)</option><option>Other</option></select>
+            <input name="contact" placeholder="Contact person">
+            <input name="phone" placeholder="Phone / WhatsApp">
+            <input name="commission" placeholder="Commission / terms e.g. 15%">
+            <input name="country" placeholder="Country e.g. Poland">
+            <input name="score" type="number" min="0" max="100" placeholder="Performance score %">
+            <input name="expiry" type="date" title="Agreement expiry">
+            <button class="btn btn-primary">＋ Add Supplier</button>
+          </form>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>💼 Employer Vacancies Board</h3><span class="tag">Recruitment Dept</span></div>
+          <form id="vacancyForm" class="inline-form">
+            <input name="employer" placeholder="Employer name *" required>
+            <input name="country" placeholder="Country *" required>
+            <input name="role" placeholder="Job role *" required>
+            <input name="openings" type="number" min="1" placeholder="Openings">
+            <input name="salary" placeholder="Salary (indicative)">
+            <select name="status"><option>Open</option><option>Matching</option><option>Filled</option></select>
+            <button class="btn btn-primary">＋ Add Vacancy</button>
+          </form>
+          <div class="client-grid" id="vacancyGrid" style="margin-top:14px"></div>
+        </div>
+        <div class="client-grid" id="supplierGrid"></div>
+      </section>
+
+      <!-- WHATSAPP -->
+      <section class="view" id="view-whatsapp">
+        <div class="info-banner">💡 <b>100% Free WhatsApp method:</b> This center drafts &amp; manages chats here, then opens the <b>real WhatsApp</b> on your phone/browser via official <code>wa.me</code> links — no API cost. Full automation later needs WhatsApp Business Platform (Meta) — steps in Settings.</div>
+        <div class="wa-layout card">
+          <div class="wa-list" id="waList"></div>
+          <div class="wa-chat">
+            <div class="wa-head" id="waHead"></div>
+            <div class="wa-messages" id="waMessages"></div>
+            <div class="wa-templates" id="waTemplates"></div>
+            <form class="wa-input" id="waForm">
+              <input id="waText" placeholder="Type a message... (AI will draft replies for clients)">
+              <button class="btn btn-primary">Send</button>
+              <a class="btn btn-green" id="waOpenReal" target="_blank" rel="noopener">Open in WhatsApp ↗</a>
+            </form>
+            <div class="hint">Tip: When a client writes in the simulator, the AI Counselor auto-drafts a reply based on keywords (fees, IELTS, documents, appointment, status).</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- EMAIL -->
+      <section class="view" id="view-email">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head"><h3>📥 Inbox (Demo)</h3><span class="tag">AI Triaged</span></div>
+            <div id="inboxList"></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>✍️ AI Email Writer — Free</h3></div>
+            <label>Client</label><select id="emailClient" class="full"></select>
+            <label>Purpose</label>
+            <select id="emailPurpose" class="full">
+              <option value="welcome">Welcome &amp; Next Steps</option>
+              <option value="docs">Document Request Checklist</option>
+              <option value="fee">Fee Reminder (Polite)</option>
+              <option value="appointment">Appointment Confirmation</option>
+              <option value="status">Visa Status Update</option>
+              <option value="approved">Visa Approved 🎉</option>
+              <option value="rejection">Refusal / Reapply Guidance</option>
+              <option value="offer">University Offer Received</option>
+            </select>
+            <label>Subject</label><input id="emailSubject" class="full">
+            <label>Body</label><textarea id="emailBody" rows="9" class="full"></textarea>
+            <div class="btn-row">
+              <button class="btn btn-primary" id="genEmailBtn">✨ Generate with AI</button>
+              <button class="btn btn-ghost" id="copyEmailBtn">📋 Copy</button>
+              <button class="btn btn-ghost" id="emailSummaryBtn">📊 Daily Email Summary</button>
+              <a class="btn btn-green" id="sendEmailBtn" href="#" target="_blank" rel="noopener">Send via Mail App ↗</a>
+            </div>
+            <p class="hint">“Send via Mail App” opens your default email with the draft filled — completely free. Connect Gmail/SMTP in Settings later for in-app sending.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- MARKETING -->
+      <section class="view" id="view-marketing">
+        <div class="section-intro card gradient">
+          <h3>📣 Marketing &amp; Social Media Engine — CMO Led</h3>
+          <p>Generate ready-to-post content for Instagram, LinkedIn, Facebook, X and YouTube. Approve, copy, schedule in your calendar, and track leads. Your handles: Instagram @eurocareer2016 • Facebook • Google profile — links saved in Settings and added to posts. Direct auto-posting APIs need your page permissions; this app prepares everything free.</p>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head"><h3>✨ AI Content Generator</h3><span class="tag">₹0 credits</span></div>
+            <label>Country</label><select id="mCountry" class="full"></select>
+            <label>Topic / Offer</label><input id="mTopic" class="full" placeholder="e.g. Poland work permit hiring • Germany blocked account guide • Schengen honeymoon package">
+            <div class="form-row">
+              <div><label>Platform</label><select id="mPlatform" class="full"><option>Instagram</option><option>LinkedIn</option><option>Facebook</option><option>TikTok</option><option>Google Business</option><option>X (Twitter)</option><option>YouTube</option></select></div>
+              <div><label>Content Type</label><select id="mType" class="full"><option>Post Caption</option><option>Reel / Short Script</option><option>Ad Copy</option><option>Carousel Outline</option><option>WhatsApp Broadcast</option></select></div>
+            </div>
+            <button class="btn btn-primary full-btn" id="genPostBtn">✨ Generate Content</button>
+            <textarea id="mOutput" rows="11" class="full" placeholder="Your generated post will appear here..."></textarea>
+            <div class="btn-row">
+              <button class="btn btn-ghost" id="copyPostBtn">📋 Copy</button>
+              <button class="btn btn-primary" id="queuePostBtn">✅ Approve &amp; Add to Queue</button>
+            </div>
+          </div>
+          <div>
+            <div class="card">
+              <div class="card-head"><h3>🗓️ 7-Day Content Calendar</h3><button class="btn btn-small" id="genCalendarBtn">Generate Week Plan</button></div>
+              <div id="calendarList"></div>
+            </div>
+            <div class="card">
+              <div class="card-head"><h3>📌 Approved Post Queue</h3></div>
+              <div id="postQueue"></div>
+            </div>
+          </div>
+        </div>
+        <div class="grid-3" id="campaignGrid"></div>
+        <div class="card">
+          <div class="card-head"><h3>🔗 Social Connect Centre</h3><span class="tag">Free scheduling path</span></div>
+          <ul class="check-list" style="margin:0">
+            <li>✅ <b>Content ready:</b> templates + captions in <code>instagram-templates/</code>, queue below</li>
+            <li>⬜ <b>One-time (your login):</b> connect pages in Meta Business Suite → Content → Scheduled (free)</li>
+            <li>⬜ <b>Full auto-post API:</b> Meta/LinkedIn developer apps with your page permissions (wizard in WHATSAPP_SETUP.md / README)</li>
+          </ul>
+          <div class="btn-row wrap">
+            <a class="btn btn-primary" href="https://business.facebook.com" target="_blank" rel="noopener">Meta Business Suite ↗</a>
+            <a class="btn btn-ghost" href="https://developers.facebook.com/apps" target="_blank" rel="noopener">Meta Developers ↗</a>
+            <a class="btn btn-ghost" href="https://www.linkedin.com/developers/apps" target="_blank" rel="noopener">LinkedIn Developers ↗</a>
+            <button class="btn btn-green" id="exportPostsBtn">⬇ Export Post Queue (.txt)</button>
+          </div>
+          <p class="hint">Fastest free route: export queue → Meta Business Suite scheduler → pick dates. Direct API posting unlocks after the one-time developer-app approval with YOUR accounts.</p>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head"><h3>📈 Campaign Tracker (Advertising)</h3><span class="tag">CPL live</span></div>
+            <form id="campaignForm" class="inline-form">
+              <input name="name" placeholder="Campaign name *" required>
+              <select name="platform"><option>Meta Ads</option><option>Google Ads</option><option>Instagram Organic</option><option>TikTok</option><option>Referral</option></select>
+              <input name="spend" type="number" min="0" placeholder="Spend ₹">
+              <input name="leads" type="number" min="0" placeholder="Leads">
+              <input name="converted" type="number" min="0" placeholder="Converted">
+              <button class="btn btn-primary">＋ Add</button>
+            </form>
+            <div id="campaignTracker" style="margin-top:10px"></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>🔎 Competitor Watch (AI Research)</h3><span class="tag">Weekly</span></div>
+            <div id="competitorList">
+              <div class="task-row"><span class="pri Medium">Watch</span><div><b>Local Europe consultants (Vadodara/Ahmedabad)</b><br><small style="color:var(--muted)">Monitor their Poland/Germany ad angles weekly. Our edge: verified employers + transparent fees + Mrągowo office.</small></div></div>
+              <div class="task-row"><span class="pri High">Act</span><div><b>Content gap: Ausbildung explained simply</b><br><small style="color:var(--muted)">Competitors post blocked-account tips — CMO to publish our Hindi+English reel this week.</small></div></div>
+              <div class="task-row"><span class="pri Low">Note</span><div><b>Price signals: Poland permit packages vary widely</b><br><small style="color:var(--muted)">Never undercut on trust — publish our employer-verification checklist instead.</small></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>📸 Eurocareer Instagram Templates — Zentro Theme</h3><span class="tag">1080×1354 · Sky / Lime / Serif</span></div>
+          <div class="ig-grid" id="igGrid"></div>
+          <p class="hint">Click any template to open full-size. Ready captions for every image are in <code>instagram-templates-zentro/ZENTRO_CAPTIONS.md</code> — post on <b>@eurocareer2016</b> with WhatsApp +48 729 450 193 in your bio.</p>
+        </div>
+      </section>
+
+      <!-- FINANCE -->
+      <section class="view" id="view-finance">
+        <div class="kpi-grid" id="finKpis"></div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head"><h3>🧾 Add Transaction</h3></div>
+            <form id="finForm" class="stack-form">
+              <select name="type"><option>Income</option><option>Expense</option></select>
+              <input name="title" placeholder="Title — e.g. Client fee received / VFS fees / Ads" required>
+              <input name="amount" type="number" min="1" placeholder="Amount ₹" required>
+              <select name="category"><option>Consultancy Fees</option><option>University Commission</option><option>Ad Spend</option><option>Embassy / VFS</option><option>Rent &amp; Utilities</option><option>Salaries</option><option>Software (Free Tier)</option><option>Travel</option><option>Refunds / Adjustments</option><option>Other</option></select>
+              <button class="btn btn-primary">＋ Add</button>
+            </form>
+            <div class="answer-box" id="cfoInsight"></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>💳 Recent Transactions</h3></div>
+            <div id="finList"></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>⏰ Outstanding Client Fees</h3><span class="tag">CFO + Sales</span></div>
+          <div id="outstandingList"></div>
+        </div>
+      </section>
+
+      <div class="grid-2">
+          <div class="card">
+            <div class="card-head"><h3>🧾 Installments Ledger</h3><span class="tag">Per candidate</span></div>
+            <div id="installmentList"></div>
+            <p class="hint">Click a client → Profile to record a new installment with remarks & receipt file name.</p>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>🤝 Agent Commissions</h3><span class="tag">CFO calculates</span></div>
+            <form id="commissionForm" class="inline-form">
+              <select id="commissionClient"></select>
+              <input id="commissionPct" type="number" min="0" max="100" placeholder="% e.g. 10" style="width:110px">
+              <button class="btn btn-primary">Calculate & Save</button>
+            </form>
+            <div id="commissionOutput" class="answer-box" style="display:none"></div>
+            <div id="commissionList" style="margin-top:10px"></div>
+          </div>
+        </div>
+      <!-- COUNTRIES -->
+      <section class="view" id="view-countries">
+        <div class="section-intro card gradient">
+          <h3>🌍 Visa Knowledge Base — CLO &amp; Processing Team</h3>
+          <p>Indicative checklists &amp; timelines for your main destinations. Always verify live embassy rules before filing — the Legal agent maintains this library.</p>
+        </div>
+        <div class="country-grid" id="countryGrid"></div>
+      </section>
+
+      <!-- REPORTS -->
+      <section class="view" id="view-reports">
+        <div class="card">
+          <div class="card-head"><h3>📊 AI Management Reports</h3></div>
+          <div class="btn-row wrap">
+            <button class="btn btn-primary" data-report="daily">☀️ Daily CEO Report</button>
+            <button class="btn btn-ghost" data-report="weekly">📅 Weekly Review</button>
+            <button class="btn btn-ghost" data-report="finance">💰 Finance Report</button>
+            <button class="btn btn-ghost" data-report="marketing">📣 Marketing Report</button>
+            <button class="btn btn-ghost" data-report="clients">🧑‍🎓 Clients &amp; Pipeline</button>
+            <button class="btn btn-ghost" id="printReportBtn">🖨️ Print / Save PDF</button>
+            <button class="btn btn-ghost" id="copyReportBtn">📋 Copy Report</button>
+          </div>
+          <textarea id="reportOutput" rows="22" class="full report-box" placeholder="Click a report above — your AI executives will compile it from live app data..."></textarea>
+        </div>
+      </section>
+
+
+      <!-- CONTROL TOWER -->
+      <section class="view" id="view-controltower">
+        <div class="section-intro card gradient">
+          <h3>🤖 AI Control Tower — Intelligence &amp; Oversight</h3>
+          <p>Business intelligence, risk, quality control, research, knowledge base, HR productivity, customer success, meetings &amp; strategy — working for the owner. Everything here runs on your live company data, free.</p>
+        </div>
+        <div class="exec-grid" id="controlGrid"></div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head"><h3>📚 Knowledge Base &amp; SOPs</h3></div>
+            <div class="ask-row"><input id="kbInput" placeholder="Search SOPs… try: Poland, blocked account, fee, WhatsApp"><button class="btn btn-primary" id="kbBtn">Search</button></div>
+            <div id="kbOutput" class="answer-box">Company SOPs live here: document checklists per country, fee &amp; installment policy, WhatsApp reply standards, employer verification, and refusal handling. Search above.</div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>🎙️ AI Meeting Assistant</h3><button class="btn btn-small" id="meetingBtn">Generate Minutes</button></div>
+            <textarea id="meetingOutput" rows="9" class="full" placeholder="Daily standup minutes will appear here — decisions, action points & owners from today's board + tasks..."></textarea>
+            <button class="btn btn-ghost btn-small" id="meetingTaskBtn" style="margin-top:8px">＋ Convert action points to tasks</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>🧑‍💼 Staff Productivity (HR)</h3><span class="tag">From task board</span></div>
+          <div id="productivityList"></div>
+        </div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section class="view" id="view-settings">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head"><h3>🏢 Company Settings</h3></div>
+            <form id="settingsForm" class="stack-form">
+              <label>Company Name</label><input name="company" id="setCompany">
+              <label>WhatsApp Number (Business)</label><input name="phone" id="setPhone" placeholder="+48 729 450 193">
+              <label>Business Email</label><input name="email" id="setEmail">
+              <label>Instagram</label><input name="instagram" id="setInstagram" placeholder="https://www.instagram.com/eurocareer2016">
+              <label>Facebook</label><input name="facebook" id="setFacebook" placeholder="https://www.facebook.com/share/...">
+              <label>Google Business Profile</label><input name="google" id="setGoogle" placeholder="https://share.google/...">
+              <label>City / Office</label><input name="city" id="setCity">
+              <label>Office Address</label><input name="address" id="setAddress" placeholder="Generała Władysława Andersa 2, 11-700 Mrągowo, Poland">
+              <button class="btn btn-primary">💾 Save Settings</button>
+            </form>
+            <hr>
+            <h4>Danger Zone</h4>
+            <button class="btn btn-danger" id="resetBtn">↺ Reset Demo Data</button>
+            <p class="hint">Reset restores sample clients/tasks so you can explore again.</p>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>🆓 Free AI Setup — ₹0 Credits</h3><span class="tag green">You are covered</span></div>
+            <div class="free-ai-status" id="freeAiStatus"></div>
+            <label>AI Provider</label>
+            <select id="aiProvider" class="full">
+              <option value="builtin">Built-in Agent Engine (Recommended — no key, works offline)</option>
+              <option value="gemini">Google Gemini — Free Tier</option>
+              <option value="groq">Groq — Free Tier</option>
+              <option value="ollama">Ollama — Local AI on your own computer (₹0, no key)</option>
+            </select>
+            <label>API Key (optional, stays only in your browser)</label>
+            <input id="aiKey" type="password" class="full" placeholder="Paste free key here only if you choose Gemini/Groq">
+            <div class="btn-row">
+              <button class="btn btn-primary" id="saveAiBtn">Save</button>
+              <button class="btn btn-ghost" id="testAiBtn">Test Connection</button>
+            </div>
+            <div class="steps">
+              <h4>How to get a FREE API key (2 minutes, no card):</h4>
+              <ol>
+                <li><b>Gemini:</b> Go to <code>aistudio.google.com</code> → “Get API key” → copy key.</li>
+                <li><b>Groq:</b> Go to <code>console.groq.com</code> → API Keys → Create key.</li>
+                <li>Paste above → Save → Test. Agents will then call that free model; if it fails, they automatically fall back to the Built-in Engine.</li>
+              </ol>
+              <p class="hint">Alternatively run <b>Ollama</b> locally on your PC (ollama.com) for fully offline AI at zero cost — point any OpenAI-compatible tool to <code>localhost:11434</code> later.</p>
+            </div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head"><h3>🗄️ Supabase (Free Cloud Database)</h3></div>
+            <p>Your app currently saves locally. For multi-device cloud sync on Supabase's free tier:</p>
+            <ol class="steps-list">
+              <li>Open your Supabase project → SQL Editor.</li>
+              <li>Run the file <code>supabase-schema.sql</code> included in this project folder.</li>
+              <li>Paste your Project URL + <i>publishable</i> anon key below.</li>
+            </ol>
+            <label>Supabase URL</label><input id="sbUrl" class="full" placeholder="https://your-project.supabase.co">
+            <label>Publishable / Anon Key</label><input id="sbKey" type="password" class="full" placeholder="eyJ...">
+            <button class="btn btn-primary" id="saveSbBtn">Save Supabase Config</button>
+            <div class="btn-row"><button class="btn btn-green" id="sbSyncBtn">☁️ Sync to Cloud</button><button class="btn btn-ghost" id="sbRestoreBtn">⬇ Restore from Cloud</button></div>
+            <p class="hint" id="sbStatus"></p>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>🔗 Integrations Roadmap</h3></div>
+            <ul class="check-list">
+              <li>✅ <b>WhatsApp:</b> wa.me deep links (free, live now)</li>
+              <li>✅ <b>Email:</b> mailto drafts (free, live now)</li>
+              <li>✅ <b>Tasks:</b> built-in board + Linear team sync steps</li>
+              <li>✅ <b>Database:</b> localStorage now, Supabase schema ready</li>
+              <li>⬜ <b>WhatsApp Business API:</b> Meta developer app → permanent token → webhook (free tier limits)</li>
+              <li>⬜ <b>Social auto-post:</b> Meta/LinkedIn developer apps with your page permissions</li>
+              <li>⬜ <b>Gmail SMTP:</b> App Password → send from in-app</li>
+            </ul>
+            <p class="hint">Full step-by-step for each is in <code>README.md</code> in the project folder.</p>
+          </div>
+        </div>
+      
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head"><h3>🛡️ Security, Permissions &amp; Approvals</h3><span class="tag" style="background:#fee2e2;color:#991b1b">Owner control</span></div>
+            <p class="hint">AI agents may draft, calculate, remind and assign routine work. These actions ALWAYS need owner approval:</p>
+            <label class="check-item" style="font-weight:400;color:var(--ink);text-transform:none;font-size:13px"><input type="checkbox" id="secPayments" checked> Payments &amp; refunds above ₹50,000</label>
+            <label class="check-item" style="font-weight:400;color:var(--ink);text-transform:none;font-size:13px"><input type="checkbox" id="secLegal" checked> Legal advice, contracts &amp; visa submissions</label>
+            <label class="check-item" style="font-weight:400;color:var(--ink);text-transform:none;font-size:13px"><input type="checkbox" id="secPublish" checked> Publishing ads &amp; sensitive posts</label>
+            <label class="check-item" style="font-weight:400;color:var(--ink);text-transform:none;font-size:13px"><input type="checkbox" id="secCommit" checked> Fee discounts &amp; client commitments</label>
+            <div class="btn-row"><button class="btn btn-primary" id="saveSecurityBtn">💾 Save Security Rules</button></div>
+            <ul class="check-list">
+              <li>👑 <b>Owner:</b> everything, approvals, deletes</li>
+              <li>🤖 <b>AI executives:</b> draft/assign/remind — never pay, sign, submit or publish sensitive items</li>
+              <li>🧑‍💼 <b>Human staff:</b> edit cases in their department only</li>
+              <li>🔒 Store passports/documents only in encrypted storage (Supabase Storage/MinIO) — this demo keeps file NAMES only</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>📜 Audit Log</h3><span class="tag">Every key action</span></div>
+            <div id="auditList"></div>
+            <p class="hint">Cloud version: connect Supabase (Settings above) for server-side audit, backups &amp; 2FA login. Never store real passport numbers in this demo.</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+    <footer class="footer">EUROCAREER — Work in Europe. Live in Europe. Connect Now. • WhatsApp +48 729 450 193 • eurocareerhub@proton.me • Generała Władysława Andersa 2, 11-700 Mrągowo, Poland • AI agents are assistants — always verify embassy rules &amp; client documents before filing.</footer>
+  </main>
+</div>
+
+<!-- MODAL -->
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal">
+    <button class="modal-close" id="modalClose">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
