@@ -47,6 +47,8 @@ Customer Success — 7 managers + 12 specialist staff agents.
 | AI Reports | Daily CEO, weekly, finance, marketing & client reports from live data |
 | Settings & Free AI | Company profile, free-AI wiring, Supabase config |
 
+**AI Media Studio:** sidebar → 🎬 AI Media Studio — upload image/video-link/PDF/text, AI recognises & summarises it, then generates a poster PNG, a marketing video and a social caption.
+
 **Import Center:** sidebar → ⬆ Import Center — upload Excel (.xlsx) / CSV / text-PDF to bulk-import clients, suppliers, agents, vacancies, transactions & tasks (preview before anything saves; templates downloadable).
 
 **REAL MODE (v7): no demo data.** The OS starts empty (0 clients/tasks/fees). Data you enter persists in your browser (localStorage) and syncs to Supabase via Settings → Sync to Cloud. Your company/contact/Supabase settings carry over automatically from earlier versions.

@@ -12,6 +12,7 @@ All demo clients/suppliers/tasks/transactions/chats/inbox/campaigns/vacancies de
   - `visa_os_snapshots` sync table created 26 Dec 2026; **end-to-end REST test passed** (GET 200 / POST 201 / read-back / DELETE 204) using the publishable key only
   - App defaults + auto-migration now point to this project; use **Settings → ☁️ Sync to Cloud / Restore** (localStorage still works offline, ₹0)
 - **QA**: Playwright **REAL-OS suite 34/34 PASS** (fresh zero state → add real client/task/transaction → WhatsApp reply → reload persistence), Zentro suite PASS, **0 console errors** (`qa-artifacts/qa_real.py`)
+- **AI Media Studio (v1.3)**: upload **image / video link / PDF / paste text** → ✨ Recognise & Summarise (image size+palette, PDF text extraction, extractive summariser + keywords, video platform detection) → 🎨 designed poster PNG 1080×1354 (3 styles, Eurocareer branding) → 🎬 7-sec 1080×1080 marketing **video rendered frame-by-frame** (WebM download) → 📣 platform-wise captions (IG/FB/LinkedIn/YouTube/X) + queue. Media Library persists items. QA: `qa_media.py` 19/19 PASS.
 - **Import Center (v1.2)**: bulk-upload **Excel .xlsx / CSV / text-PDF** for Clients, Suppliers, Agents (→ Suppliers as Agent/Referral Partner), Vacancies, Transactions, Tasks. Auto column-mapping, preview + confirm (nothing saves before confirm), invalid rows skipped, CSV templates downloadable. Pure-JS parsers (XLSX unzip / CSV / PDF Flate text) — tested: `qa_import.py` 22/22 PASS. Scanned PDFs need OCR (use xlsx/csv).
 
 ## 🚀 DEPLOY (public URL) — 1 owner action left

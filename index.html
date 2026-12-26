@@ -40,6 +40,7 @@
       <button class="nav-btn" data-view="countries"><span>🌍</span> Visa Countries</button>
       <button class="nav-btn" data-view="reports"><span>📊</span> AI Reports</button>
       <button class="nav-btn" data-view="controltower"><span>🤖</span> AI Control Tower <b class="badge" id="approvalBadge">0</b></button>
+      <button class="nav-btn" data-view="media"><span>🎬</span> AI Media Studio</button>
       <button class="nav-btn" data-view="import"><span>⬆️</span> Import Center</button>
       <button class="nav-btn" data-view="settings"><span>⚙️</span> Settings &amp; Free AI</button>
     </nav>
@@ -471,6 +472,86 @@
       </section>
 
       <!-- SETTINGS -->
+      <section class="view" id="view-media">
+        <div class="card">
+          <div class="card-head"><h3>🎬 AI Media Studio — Recognise • Summarise • Create</h3><span class="tag">Poster + Video + Captions</span></div>
+          <p class="hint" style="margin-top:-4px">Upload <b>any form of data</b> — an <b>image</b>, a <b>video link</b> (YouTube/Instagram/MP4), a <b>PDF</b>, or paste <b>text</b>. The AI recognises &amp; summarises it, then generates a <b>designed poster image</b>, a <b>marketing video</b> (professionally rendered motion graphics) and a <b>ready social-media caption</b> for your chosen platform.</p>
+          <div class="grid2">
+            <label>Source type
+              <select id="mediaSourceType">
+                <option value="image">🖼️ Image (JPG/PNG)</option>
+                <option value="video">🎬 Video Link (YouTube / Instagram / MP4)</option>
+                <option value="pdf">📄 PDF Document</option>
+                <option value="text">📝 Paste Text</option>
+              </select>
+            </label>
+            <label>Platform for caption
+              <select id="mediaPlatform">
+                <option>Instagram</option><option>Facebook</option><option>LinkedIn</option><option>YouTube</option><option>X</option>
+              </select>
+            </label>
+          </div>
+          <div id="mediaPanelImage" style="margin-top:10px">
+            <label>Upload image<input type="file" id="mediaImageFile" accept="image/*"></label>
+            <img id="mediaImagePreview" alt="Uploaded preview" style="display:none;max-width:340px;width:100%;border-radius:16px;margin-top:10px">
+            <div class="hint" id="mediaImageMeta" style="margin-top:6px"></div>
+          </div>
+          <div id="mediaPanelVideo" style="margin-top:10px;display:none">
+            <label>Video link<input type="url" id="mediaVideoUrl" placeholder="https://www.youtube.com/watch?v=… or Instagram Reel / MP4 link"></label>
+            <div class="hint" id="mediaVideoDetected" style="margin-top:6px"></div>
+          </div>
+          <div id="mediaPanelPdf" style="margin-top:10px;display:none">
+            <label>Upload PDF<input type="file" id="mediaPdfFile" accept=".pdf"></label>
+            <div class="hint" id="mediaPdfMeta" style="margin-top:6px">Text-based PDFs only (Excel → Print to PDF works). Scanned PDFs have no text layer.</div>
+          </div>
+          <div id="mediaPanelText" style="margin-top:10px;display:none">
+            <label>Paste any text (article, email, notes, description…)<textarea id="mediaText" rows="5" placeholder="Paste text here…"></textarea></label>
+          </div>
+          <div class="grid2" style="margin-top:10px">
+            <label>Topic / Headline<input id="mediaTopic" placeholder="e.g. Poland Work Permit — New Employer Batch"></label>
+            <label>Your notes for the AI<textarea id="mediaNotes" rows="2" placeholder="Target audience, offer, key points…"></textarea></label>
+          </div>
+          <div class="btn-row" style="margin-top:10px;flex-wrap:wrap">
+            <button class="btn btn-primary" id="mediaAnalyseBtn">✨ Recognise &amp; Summarise</button>
+            <label style="margin:0">Design style
+              <select id="mediaStyle">
+                <option value="photo">📸 Photo + Zentro Card</option>
+                <option value="minimal">🤍 Minimal Serif</option>
+                <option value="bold">💙 Bold Announcement</option>
+              </select>
+            </label>
+            <button class="btn btn-green" id="mediaGenImageBtn">🎨 Generate Image Post</button>
+            <button class="btn btn-green" id="mediaGenVideoBtn">🎬 Generate Marketing Video</button>
+            <button class="btn btn-primary" id="mediaCaptionBtn">📣 Generate Caption</button>
+          </div>
+        </div>
+        <div class="grid2">
+          <div class="card">
+            <div class="card-head"><h3>✨ AI Summary</h3><span class="tag">Recognised</span></div>
+            <textarea id="mediaSummary" rows="6" placeholder="Click ✨ Recognise & Summarise — your summary appears here."></textarea>
+            <div class="hint" id="mediaKeywords" style="margin-top:8px"></div>
+            <div class="card-head" style="margin-top:14px"><h3>📣 Social Caption</h3><span class="tag">Ready to Post</span></div>
+            <textarea id="mediaCaption" rows="7" placeholder="Click 📣 Generate Caption…"></textarea>
+            <div class="btn-row" style="margin-top:8px">
+              <button class="btn btn-ghost" id="mediaCopyCaptionBtn">📋 Copy Caption</button>
+              <button class="btn btn-green" id="mediaQueueBtn">✅ Add to Post Queue</button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>🎨 Generated Creatives</h3><span class="tag">Downloadable</span></div>
+            <img id="mediaPosterImg" alt="Generated poster" style="display:none;max-width:340px;width:100%;border-radius:16px">
+            <div class="btn-row" style="margin:8px 0"><a class="btn btn-ghost" id="mediaPosterDownload" download="eurocareer-post.png" style="display:none">⬇ Download Post PNG (1080×1354)</a></div>
+            <video id="mediaVideoPreview" controls style="display:none;max-width:480px;width:100%;border-radius:16px"></video>
+            <div class="hint" id="mediaVideoStatus" style="margin:6px 0"></div>
+            <div class="btn-row"><a class="btn btn-ghost" id="mediaVideoDownload" download="eurocareer-marketing-video.webm" style="display:none">⬇ Download Video (.webm)</a></div>
+            <p class="hint">Posters render at 1080×1354 (Instagram 4:5). Videos render as 7-second 1080×1080 motion graphics (hook → key points → WhatsApp CTA) — upload anywhere: Instagram Reels / Feed, Facebook, LinkedIn, YouTube Shorts.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>🗂️ Media Library</h3><span class="tag">Saved in this OS</span></div>
+          <div id="mediaLibrary"></div>
+        </div>
+      </section>
       <section class="view" id="view-import">
         <div class="card">
           <div class="card-head"><h3>⬆ Import Center — Excel / CSV / PDF</h3><span class="tag">Bulk Upload • Free</span></div>
