@@ -1,4 +1,4 @@
-/* Eurocareer AI OS — Knowledge Base & Seed Data (Europe / Schengen Focus) */
+/* Eurocareer AI OS — Knowledge Base (Real OS — no demo seed data) (Europe / Schengen Focus) */
 
 const EXECUTIVES = [
   {id:'ceo', name:'Aarav Mehta', role:'CEO — Chief Executive', emoji:'👔', color:'#0066e8', kpi:[['Visas Filed','This Month'],['Revenue','MTD'],['Team Score','']], score:92,
@@ -95,81 +95,6 @@ const COUNTRIES = [
   {name:'United Kingdom', flag:'🇬🇧', types:'Student Visa • Skilled Worker • Visit • Graduate Route (2 yrs)', processing:'3–6 weeks (standard)', funds:'Tuition + maintenance (outside London, indicative)', intake:'Jan / Sep (main)', docs:['Passport','CAS statement','TB test certificate','Funds evidence (28 days)','Academic certificates','English proof'], tips:'CAS is the key document. Funds must sit 28 days — plan early. Credibility interview prep matters.'},
 ];
 
-const SEED_CLIENTS = [
-  {id:1,name:'Priya Patel',phone:'919876543210',email:'priya.patel@example.com',country:'Germany',visaType:'Student Visa',stage:'Documents Requested',fee:85000,paid:40000,docs:'Admission ✓ • APS in process • Blocked account pending',joined:'Dec 2026',source:'Instagram',agent:'Riya Bhatt',priority:'High',education:'B.Com, 71% • IELTS 7.0',experience:'Fresher',installments:[{amount:40000,label:'Installment 1',remarks:'Booking token',receipt:'receipt-priya-1.pdf'}],timeline:[{text:'Enquiry from Instagram reel',time:'Dec 2026'},{text:'Counseling done — Germany MS shortlist shared',time:'Dec 2026'}]},
-  {id:2,name:'Rahul Desai',phone:'919812345678',email:'rahul.desai@example.com',country:'Poland',visaType:'Work Permit',stage:'Submitted',fee:120000,paid:60000,docs:'Employer permit ✓ • VFS appointment booked',joined:'Nov 2026',source:'Referral',agent:'Pooja Iyer',priority:'High',education:'12th + ITI',experience:'Warehouse 3 yrs',installments:[{amount:60000,label:'Installment 1',remarks:'50% on permit',receipt:'receipt-rahul-1.pdf'}],timeline:[{text:'Employer matched — Poland warehouse role',time:'Nov 2026'},{text:'Application submitted at VFS',time:'Dec 2026'}]},
-  {id:3,name:'Sneha Shah',phone:'919765432109',email:'sneha.shah@example.com',country:'Netherlands',visaType:'Student Visa',stage:'Consultation',fee:90000,paid:20000,docs:'University shortlist sent • IELTS 7.0',joined:'Dec 2026',source:'Google',agent:'Manav Thakor',priority:'Normal',education:'B.Tech CSE, 78%',experience:'1 yr internship',installments:[{amount:20000,label:'Application fee',remarks:'',receipt:''}],timeline:[{text:'Google enquiry qualified',time:'Dec 2026'}]},
-  {id:4,name:'Amit Sharma',phone:'919654321098',email:'amit.sharma@example.com',country:'Germany',visaType:'EU Blue Card',stage:'Document Verification',fee:150000,paid:75000,docs:'Job contract ✓ • Anabin/H+ check pending',joined:'Dec 2026',source:'LinkedIn',agent:'Isha Verma',priority:'VIP',education:'M.Tech + 6 yrs IT',experience:'Senior Developer 6 yrs',installments:[{amount:75000,label:'Installment 1',remarks:'',receipt:'receipt-amit-1.pdf'}],timeline:[{text:'Blue Card salary threshold verified (CLO)',time:'Dec 2026'}]},
-  {id:5,name:'Kavya Mehta',phone:'919543210987',email:'kavya.mehta@example.com',country:'Italy',visaType:'Student Visa',stage:'Biometrics / Interview',fee:75000,paid:75000,docs:'Universitaly pre-enrolment ✓ • Visa awaited',joined:'Oct 2026',source:'Instagram',agent:'Riya Bhatt',priority:'Normal',education:'B.Sc, 69%',experience:'Fresher',installments:[{amount:75000,label:'Full payment',remarks:'',receipt:'receipt-kavya-full.pdf'}],timeline:[{text:'Biometrics completed',time:'Dec 2026'}],apps:[{country:'Italy',visaType:'Student Visa',stage:'Biometrics / Interview'}]},
-  {id:6,name:'Vikram Chauhan',phone:'919432109876',email:'vikram.ch@example.com',country:'Schengen Area',visaType:'Visit / Tourist',stage:'New Enquiry',fee:35000,paid:0,docs:'France–Italy honeymoon itinerary discussion',joined:'Dec 2026',source:'WhatsApp',agent:'Harsh Vora',priority:'Normal',education:'MBA',experience:'Banking 5 yrs',installments:[],timeline:[{text:'WhatsApp enquiry — honeymoon trip May',time:'Dec 2026'}]},
-  {id:7,name:'Neha Trivedi',phone:'919321098765',email:'neha.trivedi@example.com',country:'Spain',visaType:'Work Permit',stage:'Consultation',fee:110000,paid:25000,docs:'Profile evaluation — hospitality experience',joined:'Nov 2026',source:'Facebook',agent:'Sneha Kulkarni',priority:'Normal',education:'Hotel Mgmt diploma',experience:'Hospitality 4 yrs',installments:[{amount:25000,label:'Initial',remarks:'',receipt:''}],timeline:[{text:'Spain hospitality roles discussed',time:'Nov 2026'}]},
-  {id:8,name:'Arnav Joshi',phone:'919210987654',email:'arnav.joshi@example.com',country:'Croatia',visaType:'Work Permit',stage:'Employer / Job Matching',fee:100000,paid:40000,docs:'Employer approval awaited',joined:'Dec 2026',source:'Instagram',agent:'Kunal Patel',priority:'High',education:'12th',experience:'Construction 3 yrs',installments:[{amount:40000,label:'Installment 1',remarks:'',receipt:'receipt-arnav-1.pdf'}],timeline:[{text:'CV sent to Croatian employer partner',time:'Dec 2026'}]},
-  {id:9,name:'Meera Kulkarni',phone:'919109876543',email:'meera.k@example.com',country:'France',visaType:'Student Visa',stage:'Lead Qualification',fee:80000,paid:0,docs:'B2 French in progress • MS aspirant',joined:'Dec 2026',source:'Instagram',agent:'Isha Verma',priority:'Normal',education:'B.Tech, 72%',experience:'Fresher',installments:[],timeline:[{text:'Language pathway explained',time:'Dec 2026'}]},
-  {id:10,name:'Kabir Rana',phone:'919009876543',email:'kabir.rana@example.com',country:'Portugal',visaType:'Work Permit',stage:'Submitted',fee:115000,paid:115000,docs:'Contract ✓ • NIF applied • Consulate submitted',joined:'Oct 2026',source:'Referral',agent:'Pooja Iyer',priority:'Normal',education:'B.A + warehouse exp.',experience:'Warehouse 5 yrs',installments:[{amount:50000,label:'Installment 1',remarks:'',receipt:'r1.pdf'},{amount:65000,label:'Installment 2',remarks:'On filing',receipt:'r2.pdf'}],timeline:[{text:'Submitted to consulate',time:'Dec 2026'}]},
-];
-
-const SEED_SUPPLIERS = [
-  {id:1,name:'Partner Universities — Germany & Netherlands',type:'University Partner',contact:'Admissions Desk',phone:'',commission:'As per agreement',note:'Study admissions (demo)',country:'Germany / Netherlands',score:92,expiry:'2027-06-30'},
-  {id:2,name:'VFS Global — India Centres (EU missions)',type:'Embassy / VFS',contact:'Appointment Desk',phone:'',commission:'Govt. charges apply',note:'Biometrics & submissions',country:'India (EU missions)',score:88,expiry:'2027-12-31'},
-  {id:3,name:'Blocked Account Provider — Germany',type:'Forex Provider',contact:'Student Desk',phone:'',commission:'Preferred student rates',note:'Fintiba/Coracle-type providers (demo)',country:'Germany',score:90,expiry:'2027-03-31'},
-  {id:4,name:'Employer Partners — Poland / Croatia / Romania',type:'Employer',contact:'HR Partners',phone:'',commission:'Placement terms per employer',note:'Verified employers only (demo)',country:'Poland / Croatia / Romania',score:84,expiry:'2027-01-31'},
-  {id:5,name:'Apollo Diagnostics — Visa Medicals',type:'Medical / PCC',contact:'Visa Health Desk',phone:'',commission:'Preferred rates',note:'Medicals & PCC assistance',country:'India',score:86,expiry:'2027-09-30'},
-  {id:6,name:'Goethe-Institut / Alliance Française Prep',type:'Exam Prep (IELTS/PTE)',contact:'Course Desk',phone:'',commission:'—',note:'German/French + IELTS/PTE coaching',country:'India',score:93,expiry:'2027-06-30'},
-  {id:7,name:'Air India / Lufthansa / LOT Student Fares',type:'Airline',contact:'Group Bookings',phone:'',commission:'Student baggage fare',note:'Europe routes ex-BOM/DEL',country:'Europe routes',score:85,expiry:'2027-12-31'},
-  {id:8,name:'Raj Travels — Sub-Agent, Ahmedabad',type:'Recruitment Partner',contact:'Rajesh Patel',phone:'919800000000',commission:'10% of collected fee',note:'Referral partner (demo)',country:'India',score:78,expiry:'2026-12-31'},
-];
-
-const SEED_VACANCIES = [
-  {id:1,employer:'Employer Partners — Poland',country:'Poland',role:'Warehouse Picker / Packer',openings:12,salary:'€1,000–1,300/mo indicative',status:'Open'},
-  {id:2,employer:'Employer Partners — Croatia',country:'Croatia',role:'Construction Helper',openings:6,salary:'€900–1,200/mo indicative',status:'Open'},
-  {id:3,employer:'Partner Hotels — Spain',country:'Spain',role:'Hospitality / Kitchen Assistant',openings:4,salary:'€950–1,150/mo indicative',status:'Matching'},
-  {id:4,employer:'German Ausbildung Partners',country:'Germany',role:'Ausbildung — Retail / IT Support',openings:8,salary:'Training stipend per contract',status:'Open'},
-];
-
-const SEED_TASKS = [
-  {id:1,title:'Priya Patel — complete blocked account & APS docs',assignee:'Devang Shah',priority:'High',due:'Today',status:'todo',note:'Germany • Documentation'},
-  {id:2,title:'Rahul Desai — confirm Poland VFS appointment',assignee:'Meera Nair',priority:'High',due:'Today',status:'doing',note:'Poland • Filed'},
-  {id:3,title:'Post “Work in Europe” reel on Instagram',assignee:'Zara Khan',priority:'Medium',due:'Today',status:'todo',note:'Marketing • @eurocareer2016'},
-  {id:4,title:'Amit Sharma — EU Blue Card salary threshold check',assignee:'Parth Rana',priority:'High',due:'Tomorrow',status:'doing',note:'Germany • Compliance'},
-  {id:5,title:'Collect balance fee — Priya Patel ₹45,000',assignee:'Diya Shah',priority:'Medium',due:'Tomorrow',status:'review',note:'Finance'},
-  {id:6,title:'Audit Kavya Mehta Italy file before decision',assignee:'Parth Rana',priority:'Medium',due:'This week',status:'done',note:'Compliance audit'},
-  {id:7,title:'Vikram Chauhan — Schengen itinerary & insurance quote',assignee:'Isha Verma',priority:'Medium',due:'This week',status:'todo',note:'Schengen visit'},
-  {id:8,title:'Send fee/job-update WhatsApps to pending clients',assignee:'Harsh Vora',priority:'High',due:'Today',status:'todo',note:'WhatsApp +48 729 450 193'},
-];
-
-const SEED_TRANSACTIONS = [
-  {id:1,type:'Income',title:'Priya Patel — 1st installment (Germany)',amount:40000,category:'Consultancy Fees'},
-  {id:2,type:'Income',title:'Kabir Rana — full fee (Portugal)',amount:115000,category:'Consultancy Fees'},
-  {id:3,type:'Income',title:'Kavya Mehta — full fee (Italy)',amount:75000,category:'Consultancy Fees'},
-  {id:4,type:'Expense',title:'Meta Ads — Europe work-permit campaign (Dec)',amount:15000,category:'Ad Spend'},
-  {id:5,type:'Expense',title:'Office rent — December',amount:25000,category:'Rent & Utilities'},
-  {id:6,type:'Income',title:'University commission — Winter intake',amount:62000,category:'University Commission'},
-];
-
-const SEED_WA = [
-  {id:1,clientId:1,name:'Priya Patel',phone:'919876543210',preview:'Blocked account — how much?',unread:1,messages:[
-    {dir:'out',text:'Hello Priya! 👋 Welcome to Eurocareer. Your Germany documentation is progressing well. Pending: blocked account + APS.',time:'10:02'},
-    {dir:'in',text:'Hi, blocked account — how much amount and how many days?',time:'10:15'},
-  ]},
-  {id:2,clientId:2,name:'Rahul Desai',phone:'919812345678',preview:'VFS appointment confirmed ✓',unread:0,messages:[
-    {dir:'out',text:'Rahul, your Poland visa appointment is confirmed. Please carry passport, photographs and appointment letter.',time:'09:30'},
-    {dir:'in',text:'Done, thank you! Appointment confirmed ✓',time:'09:42'},
-  ]},
-  {id:3,clientId:6,name:'Vikram Chauhan',phone:'919432109876',preview:'Schengen tourist charges?',unread:1,messages:[
-    {dir:'in',text:'Hello, what are the charges for Schengen tourist visa? We plan France + Italy honeymoon in May.',time:'Arnav'},
-  ]},
-  {id:4,clientId:10,name:'Kabir Rana',phone:'919009876543',preview:'Poland/EU work permit possible?',unread:1,messages:[
-    {dir:'in',text:'Hi, I have 3 years warehouse experience. Is Poland work permit possible? What salary?',time:'11:05'},
-  ]},
-];
-
-const SEED_INBOX = [
-  {from:'German University — Admissions',subject:'Admission letter issued for Priya Patel',preview:'Winter intake. Please proceed with APS + blocked account.',tag:'University'},
-  {from:'VFS Global',subject:'Appointment confirmed — Poland Work Visa',preview:'Rahul Desai • Submitted with employer documents',tag:'Appointment'},
-  {from:'Client Enquiry — Website/Instagram',subject:'Interested in Poland work permit',preview:'Candidate with 3 yrs experience. Requesting full charges & process.',tag:'New Lead'},
-  {from:'Blocked Account Provider',subject:'Student blocked account — activation steps',preview:'Fund transfer & confirmation timelines for Germany students.',tag:'Finance'},
-];
-
 const WA_TEMPLATES = [
   ['Welcome 👋','Hello {name}! 👋 Welcome to Eurocareer — Work in Europe. Live in Europe. Connect Now.\nI\'ll be your dedicated counselor. Please share your education/work experience, age and dream country (Germany? Poland? Italy?) — I\'ll prepare your options & fees today itself.'],
   ['Fee Reminder 💰','Hello {name}, gentle reminder from Eurocareer: your pending fee balance is ₹{pending}. You can pay via UPI/bank transfer — I\'ll share details. Your Europe file progress is on track!'],
@@ -178,9 +103,6 @@ const WA_TEMPLATES = [
   ['Visa Approved 🎉','Great news {name}! 🎉 Your visa is APPROVED! Next steps: passport collection, medical/PCC if pending, forex, tickets & pre-departure briefing. Congratulations! — Team Eurocareer'],
 ];
 
-const REV_MONTHS = [
-  {m:'Jul',v:210000},{m:'Aug',v:264000},{m:'Sep',v:238000},{m:'Oct',v:312000},{m:'Nov',v:289000},{m:'Dec',v:355000},
-];
 
 const CAMPAIGNS = [
   {icon:'🇵🇱',title:'Poland & Europe Work Desk',desc:'Instagram/Facebook reels on Poland, Croatia & Romania work permits → WhatsApp (+48 729 450 193) → free profile check → employer documentation.',stat:'Target: 25 work-permit files / quarter'},

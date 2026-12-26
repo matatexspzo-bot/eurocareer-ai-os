@@ -47,7 +47,7 @@ Customer Success — 7 managers + 12 specialist staff agents.
 | AI Reports | Daily CEO, weekly, finance, marketing & client reports from live data |
 | Settings & Free AI | Company profile, free-AI wiring, Supabase config |
 
-Data persists in your browser (localStorage). Demo data is seeded — delete it as you add real clients.
+**REAL MODE (v7): no demo data.** The OS starts empty (0 clients/tasks/fees). Data you enter persists in your browser (localStorage) and syncs to Supabase via Settings → Sync to Cloud. Your company/contact/Supabase settings carry over automatically from earlier versions.
 
 ## Run Locally (Free)
 
@@ -105,7 +105,7 @@ No longer just a CRM — a full company operating system with **human-supervised
 - **8 executives** with targets, permissions & approval gates: CEO, CFO, COO, CTO/CIO, CMO, CLO, CHRO + **CPO (Product)**
 - **10 departments** (Sales, Client Service, Visa Ops, Recruitment, Finance, Marketing, Advertising, Procurement, HR, Admin) — managers + 25+ operational agents who actually take tasks
 - **16-stage visa pipeline**: New Enquiry → Lead Qualification → Consultation → Agreement → Initial Payment → Documents Requested/Received/Verification → Employer Matching → Preparation → Submitted → Biometrics → Decision → Collection → Completed, with multiple applications per candidate
-- **Candidate profiles**: EC- IDs, source/agent/priority, education/experience, installments + receipt names, document uploads (names in demo), **unified timeline** (WhatsApp + tasks + payments + stages)
+- **Candidate profiles**: EC- IDs, source/agent/priority, education/experience, installments + receipt names, document uploads (file names), **unified timeline** (WhatsApp + tasks + payments + stages)
 - **Employers & Vacancies board** with candidate matching, partner scores & agreement-expiry alerts
 - **Finance**: installments ledger, agent commissions, refunds, P&L, outstanding chasers
 - **Owner Approvals Queue**: AI drafts/prepares, owner approves sensitive actions (expenses ≥₹50k auto-escalate)

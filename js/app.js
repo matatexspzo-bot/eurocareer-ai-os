@@ -1,5 +1,5 @@
 /* Eurocareer AI OS — App Logic, Built-in Free Agent Engine & Optional Free-AI Wiring */
-const LS_KEY = 'eurocareer_ai_os_v6_cloud';
+const LS_KEY = 'eurocareer_ai_os_v7_real';
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -10,52 +10,32 @@ const uid = () => Date.now() + Math.floor(Math.random()*10000);
 function seedState(){
   return {
     settings:{company:'Eurocareer', phone:'48729450193', email:'eurocareerhub@proton.me', city:'Mrągowo, Poland', address:'Generała Władysława Andersa 2, 11-700 Mrągowo, Poland', facebook:'https://www.facebook.com/share/1EVtU3VxWH/', instagram:'https://www.instagram.com/eurocareer2016', google:'https://share.google/J38VIJsJKNV3tMjpx', aiProvider:'builtin', aiKey:'', sbUrl:'https://pqhtqggnokmgejkvlhmb.supabase.co', sbKey:'sb_publishable_Aeg7wCX15e7KIrpVR4MY_g_N6i49NOd',secPayments:true,secLegal:true,secPublish:true,secCommit:true},
-    clients: JSON.parse(JSON.stringify(SEED_CLIENTS)),
-    suppliers: JSON.parse(JSON.stringify(SEED_SUPPLIERS)),
-    tasks: JSON.parse(JSON.stringify(SEED_TASKS)),
-    transactions: JSON.parse(JSON.stringify(SEED_TRANSACTIONS)),
-    waChats: JSON.parse(JSON.stringify(SEED_WA)),
-    inbox: JSON.parse(JSON.stringify(SEED_INBOX)),
-    posts: [
-      {id:1, platform:'Instagram', title:'Poland Work Permits — Reel', text:'🇵🇱 Poland work permits are filling fast — genuine employers hiring now!\n✓ Employer verification + complete file guidance\n✓ SOP by experts\nDM "EUROPE" for free profile assessment.\n#WorkInEurope #Eurocareer2016', status:'Scheduled • Tomorrow 7 PM'},
-      {id:2, platform:'LinkedIn', title:'Germany Student Pathway — Post', text:'Thinking Germany for your MS? 🎓\nAPS + Blocked Account + German language — we handle the complete pathway.\nBook a free counseling session today.', status:'Approved • Ready to post'},
-    ],
-    calendar: null,
-    vacancies: JSON.parse(JSON.stringify(SEED_VACANCIES)),
-    approvals:[
-      {id:1,title:'Approve Poland employer contract — Rahul Desai batch',by:'CLO Adv. Nikita Rao',detail:'Verify employer, job code & salary before consulate submission',status:'pending',time:'Today'},
-      {id:2,title:'Ad spend ₹15,000 — Meta Europe lead campaign',by:'CMO Ananya Desai',detail:'Target: Poland work + Germany study leads. CPL target under ₹450.',status:'pending',time:'Today'},
-      {id:3,title:'Legal escalation — Greece Golden Visa claims review',by:'CLO Adv. Nikita Rao',detail:'Confirm current law before publishing any Greece post.',status:'pending',time:'Yesterday'},
-    ],
-    commissions:[{id:91,client:'Kabir Rana',agent:'Pooja Iyer',pct:10,amount:11500,date:'Oct 2026'}],
-    campaigns:[{id:1,name:'Poland Work Leads',platform:'Meta Ads',spend:15000,leads:38,converted:6},{id:2,name:'Germany Study Reel',platform:'Instagram Organic',spend:0,leads:14,converted:3}],
-    audit:[{id:1,action:'System started',detail:'Eurocareer AI Company OS initialised',time:'Today'}],
-    activeWaId: 1,
-    activity: [
-      {icon:'💬', text:'Harsh Vora (WhatsApp) replied to Rahul Desai with biometrics details.', time:'09:42'},
-      {icon:'📄', text:'Devang Shah marked Priya Patel — IELTS scorecard received ✓', time:'10:05'},
-      {icon:'📣', text:'Zara Khan scheduled tomorrow\'s Instagram reel (Poland work permits).', time:'10:20'},
-    ],
+    clients:[], suppliers:[], tasks:[], transactions:[], waChats:[], inbox:[], posts:[],
+    calendar:null, vacancies:[], approvals:[], commissions:[], campaigns:[],
+    audit:[{id:1,action:'System started',detail:'Eurocareer AI Real OS initialised — add your first client to begin',time:'Today'}],
+    activeWaId:null, activity:[],
   };
 }
 let S;
-try{ S = JSON.parse(localStorage.getItem(LS_KEY)) || seedState(); }catch(e){ S = seedState(); }
+try{ S = JSON.parse(localStorage.getItem(LS_KEY)); }catch(e){ S=null; }
+if(!S){ S=seedState(); try{ const _old=JSON.parse(localStorage.getItem('eurocareer_ai_os_v6_cloud')); if(_old && _old.settings) S.settings=Object.assign({}, S.settings, _old.settings); }catch(e){} }
 /* Auto-migrate: point existing installs at the dedicated EUROCAREER HUB OS Supabase project */
 try{ if(S && S.settings && (!S.settings.sbUrl || S.settings.sbUrl.includes('jqoyqczbnsqmihqpiwja'))){ S.settings.sbUrl='https://pqhtqggnokmgejkvlhmb.supabase.co'; S.settings.sbKey='sb_publishable_Aeg7wCX15e7KIrpVR4MY_g_N6i49NOd'; } }catch(e){}
 
-if(!S.calendar) S.calendar = defaultCalendar();
+if(!S.calendar) S.calendar = emptyCalendar();
 /* Fill Eurocareer contact defaults on older saved data */
 S.settings = Object.assign({email:'eurocareerhub@proton.me', address:'Generała Władysława Andersa 2, 11-700 Mrągowo, Poland', phone:'48729450193'}, S.settings);
 if(!S.settings.email) S.settings.email='eurocareerhub@proton.me';
 if(!S.settings.address) S.settings.address='Generała Władysława Andersa 2, 11-700 Mrągowo, Poland';
 if(!Array.isArray(S.approvals)) S.approvals=seedState().approvals;
-if(!Array.isArray(S.vacancies)) S.vacancies=JSON.parse(JSON.stringify(SEED_VACANCIES));
+if(!Array.isArray(S.vacancies)) S.vacancies=[];
 if(!Array.isArray(S.commissions)) S.commissions=[];
 if(!Array.isArray(S.campaigns)) S.campaigns=[];
 if(!Array.isArray(S.audit)) S.audit=[{id:1,action:'System started',detail:'Audit log enabled',time:'Today'}];
 function save(){ localStorage.setItem(LS_KEY, JSON.stringify(S)); }
 function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),3400); }
 
+function emptyCalendar(){ const days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun']; return days.map(d=>({day:d,country:'—',title:'Not planned yet',platform:'—',owner:'—'})); }
 function defaultCalendar(){
   const days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
   const plans=[
@@ -286,7 +266,7 @@ function boardItems(){
     {icon:'👔', name:'CEO Aarav', text:`Board order: convert ${s.leads} new leads today. Counselors — first call within 30 minutes of enquiry.`, time:'9:00 AM'},
     {icon:'💰', name:'CFO Priya', text:`Collections focus: ₹${s.pending.toLocaleString('en-IN')} pending across ${s.pendingClients} clients. WhatsApp reminders go out by noon.`, time:'9:05 AM'},
     {icon:'⚙️', name:'COO Rohan', text:`${s.inProc} files in process. Document chase list is ready — blocked-account, APS & Polish employer-permit cases are today's priority.`, time:'9:10 AM'},
-    {icon:'📣', name:'CMO Ananya', text:'Content calendar approved: Poland work reel today, Germany APS carousel tomorrow, Free Counseling broadcast Saturday.', time:'9:15 AM'},
+    {icon:'📣', name:'CMO Ananya', text:`${S.posts.length} post(s) in queue. ${S.calendar&&S.calendar.some(c=>c.title&&c.title!=='Not planned yet')?'Content calendar planned for this week.':'Generate this week\'s calendar in Marketing.'}`, time:'9:15 AM'},
     {icon:'⚖️', name:'CLO Nikita', text:'Reminder: verify latest embassy checklist before every filing this week. No exceptions.', time:'9:20 AM'},
   ];
 }
@@ -327,6 +307,7 @@ function switchView(v){
   const t=VIEW_TITLES[v]||VIEW_TITLES.dashboard;
   $('#viewTitle').textContent=t[0]; $('#viewSub').innerHTML=`${t[1]} • <span>${new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</span>`;
   $('#sidebar').classList.remove('open');
+  try{ if(v==='whatsapp')renderWA(); if(v==='clients')renderClients(); if(v==='finance')renderFinance(); if(v==='tasks'){renderTasks();renderToday();} if(v==='dashboard')renderAllDash(); if(v==='email')renderInbox(); if(v==='suppliers')renderSuppliers(); if(v==='marketing')renderCalendar(); }catch(e){}
   window.scrollTo({top:0});
 }
 function renderKPIs(){
@@ -346,10 +327,19 @@ function renderKPIs(){
   $('#waBadge').textContent=S.waChats.reduce((a,c)=>a+(c.unread||0),0);
   const _ab=$('#approvalBadge'); if(_ab) _ab.textContent=S.approvals.filter(a=>a.status==='pending').length;
 }
+function revenueMonths(){
+  const out=[]; const now=new Date();
+  for(let i=5;i>=0;i--){
+    const d=new Date(now.getFullYear(), now.getMonth()-i, 1); const m=d.getMonth(), y=d.getFullYear();
+    const v=S.transactions.filter(x=>x.type==='Income').filter(x=>{ if(!x.date) return i===0; const td=new Date(x.date); return td.getMonth()===m && td.getFullYear()===y; }).reduce((a,x)=>a+Number(x.amount||0),0);
+    out.push({m:d.toLocaleDateString('en-IN',{month:'short'}), v});
+  }
+  return out;
+}
 function renderChart(){
-  const max=Math.max(...REV_MONTHS.map(x=>x.v));
-  $('#revChart').innerHTML=REV_MONTHS.map(x=>`<div class="bar-wrap"><div class="bar" style="height:${Math.round(x.v/max*100)}%"><span>₹${Math.round(x.v/1000)}k</span></div><div class="bar-label">${x.m}</div></div>`).join('');
-  $('#revNote').textContent='December is the strongest month yet — driven by Poland work-permit & Germany documentation completions and university commissions. CFO Priya recommends reinvesting 8–10% of revenue into lead ads.';
+  const months=revenueMonths(); const max=Math.max(1,...months.map(x=>x.v)); const total=months.reduce((a,x)=>a+x.v,0);
+  $('#revChart').innerHTML=months.map(x=>`<div class="bar-wrap"><div class="bar" style="height:${Math.round(x.v/max*100)}%"><span>₹${Math.round(x.v/1000)}k</span></div><div class="bar-label">${x.m}</div></div>`).join('');
+  $('#revNote').textContent= total? `Recorded income, last 6 months: ${inr(total)} — from your Finance transactions. CFO Priya: keep collections ahead of filing costs; reinvest 8–10% of revenue into lead ads.` : 'No income recorded yet — this chart builds automatically from Income transactions you add in Finance.';
 }
 function renderPipeline(){
   const counts={}; COUNTRIES.forEach(c=>counts[c.name]=0); S.clients.forEach(c=>counts[c.country]=(counts[c.country]||0)+1);
@@ -365,18 +355,18 @@ function renderToday(){
   $('#todayList').innerHTML=list.length? list.map(t=>`<div class="task-row"><span class="pri ${esc(t.priority)}">${esc(t.priority)}</span><div><b>${esc(t.title)}</b><br><small style="color:var(--muted)">${esc(t.assignee)} • ${esc(t.due)} • ${esc(t.note||'')}</small></div></div>`).join('') : '<div class="empty">All caught up! 🎉 Generate a new AI plan.</div>';
 }
 function renderActivity(){
-  $('#activityFeed').innerHTML=S.activity.slice(0,7).map(a=>`<div class="feed-item"><span class="avatar">${a.icon}</span><div>${esc(a.text)}<small>${esc(a.time)}</small></div></div>`).join('');
+  $('#activityFeed').innerHTML=S.activity.slice(0,7).map(a=>`<div class="feed-item"><span class="avatar">${a.icon}</span><div>${esc(a.text)}<small>${esc(a.time)}</small></div></div>`).join('')||'<div class="empty">No activity yet — actions you take will appear here.</div>';
 }
 function execKpiValues(e){
   const s=companySnapshot();
   switch(e.id){
     case 'ceo': return [s.totalClients+' clients', inr(s.collected), s.openTasks+' open tasks'];
     case 'cfo': return [inr(s.collected), inr(s.pending), inr(totals().profit)];
-    case 'coo': return [s.inProc+' cases', '92%', S.tasks.filter(t=>t.status==='todo').length+' pending'];
-    case 'cto': return ['99.9% (local)', s.openTasks+' automations', 'Local + Supabase-ready'];
-    case 'cmo': return [s.leads+' open leads', S.posts.length+' queued', '₹'+Math.max(120, Math.round(15000/Math.max(1,s.leads+18)))];
-    case 'clo': return ['7 countries','Checked daily','All templates'];
-    case 'cpo': return ['5 services','12 roadmap items','4.8/5 satisfaction'];
+    case 'coo': return [s.inProc+' cases', S.tasks.length?Math.round(S.tasks.filter(t=>t.status==='done').length/S.tasks.length*100)+'% done':'—', S.tasks.filter(t=>t.status==='todo').length+' pending docs'];
+    case 'cto': return ['Local + Cloud', s.openTasks+' automations', 'Supabase sync ready'];
+    case 'cmo': { const cs=S.campaigns||[]; const sp=cs.reduce((a,x)=>a+Number(x.spend||0),0), ld=cs.reduce((a,x)=>a+Number(x.leads||0),0); return [s.leads+' open leads', S.posts.length+' queued', ld?'₹'+Math.round(sp/ld).toLocaleString('en-IN'):'—']; }
+    case 'clo': return [COUNTRIES.length+' countries','Checked daily','All templates'];
+    case 'cpo': return [DEPARTMENTS.length+' departments','Weekly roadmap', s.totalClients+' clients served'];
     case 'chro': return [allStaff().length+' agents','Weekly','Avg '+Math.round(EXECUTIVES.reduce((a,x)=>a+x.score,0)/EXECUTIVES.length)+'%'];
     default: return e.kpi.map(x=>x[0]);
   }
@@ -508,7 +498,7 @@ function renderWA(){
   };
 }
 function renderInbox(){
-  $('#inboxList').innerHTML=S.inbox.map((m,i)=>`<div class="mail-row" data-action="inbox-open" data-idx="${i}"><span class="unread-dot">●</span> <b>${esc(m.from)}</b> <span class="tag" style="float:right">${esc(m.tag)}</span><br><b>${esc(m.subject)}</b><small>${esc(m.preview)}</small></div>`).join('');
+  $('#inboxList').innerHTML=S.inbox.map((m,i)=>`<div class="mail-row" data-action="inbox-open" data-idx="${i}"><span class="unread-dot">●</span> <b>${esc(m.from)}</b> <span class="tag" style="float:right">${esc(m.tag)}</span><br><b>${esc(m.subject)}</b><small>${esc(m.preview)}</small></div>`).join('')||'<div class="empty">Inbox empty — emails you log/import will appear here.</div>';
 }
 function renderCalendar(){
   $('#calendarList').innerHTML=S.calendar.map(c=>`<div class="calendar-row"><div class="day-badge">${esc(c.day)}<br>${esc(c.platform.split(' ')[0])}</div><div><b>${esc(c.title)}</b> — ${esc(c.country)}<br><small style="color:var(--muted)">${esc(c.platform)} • Owner: ${esc(c.owner)}</small></div></div>`).join('');
@@ -587,7 +577,8 @@ function controlOutput(id){
   const topSpend=S.transactions.filter(x=>x.type==='Expense').sort((a,b)=>b.amount-a.amount)[0];
   const pendTop=S.clients.filter(c=>Number(c.fee)>Number(c.paid)).sort((a,b)=>(b.fee-b.paid)-(a.fee-a.paid)).slice(0,4);
   switch(id){
-    case 'forecast': { const last3=REV_MONTHS.slice(-3); const avg=last3.reduce((a,x)=>a+x.v,0)/3; const nim=REV_MONTHS[REV_MONTHS.length-1].v, prev=REV_MONTHS[REV_MONTHS.length-2].v; const proj=Math.round(nim*(nim/prev));
+    case 'forecast': { const rm=revenueMonths(); const last3=rm.slice(-3); const avg=Math.round(last3.reduce((a,x)=>a+x.v,0)/3); const nim=rm[rm.length-1].v, prev=rm[rm.length-2].v||0; const proj=prev?Math.round(nim*(nim/prev)):nim;
+      if(!nim&&!prev) return `📈 AI Business Intelligence — Forecast\n\nNo income recorded yet — record transactions in Finance and this forecast will use your real monthly trend.`;
       return `📈 AI Business Intelligence — Forecast\n\nAverage revenue (last 3 months): ${inr(avg)}\nLatest month: ${inr(nim)} (${nim>=prev?'▲ growth':'▼ dip'} vs ${inr(prev)})\nProjected next month (trend-based): ~${inr(proj)}\n\nCollections pipeline: ${inr(s.pending)} pending from ${s.pendingClients} clients — collecting 70% of dues lifts next month by ~${inr(s.pending*0.7)}.\nCFO advice: forecast assumes filings continue; any embassy backlog shifts revenue by 2–4 weeks.`; }
     case 'risk': return `🛡️ AI Risk Management\n\n• Pending fees concentrated: ${pendTop.map(c=>`${c.name} ${inr(c.fee-c.paid)}`).join(' • ')||'none'}\n• High-priority open tasks: ${s.highTasks}\n• Largest expense recorded: ${topSpend?`${inr(topSpend.amount)} — ${topSpend.title}`:'none'} ${topSpend&&topSpend.amount>=50000?'⚠️ crosses ₹50k approval rule':''}\n• Pending owner approvals: ${S.approvals.filter(a=>a.status==='pending').length}\n• Fraud watch: verify every employer permit & blocked-account receipt with the issuer before filing (CLO).`;
     case 'qc': { const rows=S.clients.filter(c=>['Documents Requested','Document Verification','Documents Received','Application Preparation'].includes(c.stage));
@@ -603,7 +594,7 @@ function controlOutput(id){
       return `🤝 AI Procurement\n\nTop partners by score:\n${[...S.suppliers].sort((a,b)=>(b.score||0)-(a.score||0)).slice(0,4).map(x=>`• ${x.name} — ${x.score||'—'}% • ${x.country||''}`).join('\n')}\n${soon.length?'\n⚠️ Agreements expiring within 45 days:\n'+soon.map(x=>`• ${x.name} — ${x.expiry}`).join('\n'):''}\n\nQuotation rule (Jiya Shah): 2 written quotes before any supplier payment >₹25,000.`;
     }
     case 'documents': { const ups=S.clients.flatMap(c=>(c.uploads||[]).map(u=>`${c.name}: ${u}`)); const recs=S.clients.flatMap(c=>(c.installments||[]).filter(i=>i.receipt).map(i=>`${c.name}: ${i.receipt}`));
-      return `🗂️ AI Document Intelligence\n\nUploaded document files (demo names): ${ups.length}\n${ups.slice(0,8).map(x=>'• '+x).join('\n')||'• None yet — use Client Profile → Upload.'}\n\nPayment receipts on record: ${recs.length}\n${recs.slice(0,8).map(x=>'• '+x).join('\n')||'• None'}\n\nExpiry watch: ingrain passport-validity checks (6+ months) at Document Verification stage. Real OCR/storage connects via Supabase Storage later — never upload real passports to this demo.`;
+      return `🗂️ AI Document Intelligence\n\nUploaded document files (names only): ${ups.length}\n${ups.slice(0,8).map(x=>'• '+x).join('\n')||'• None yet — use Client Profile → Upload.'}\n\nPayment receipts on record: ${recs.length}\n${recs.slice(0,8).map(x=>'• '+x).join('\n')||'• None'}\n\nExpiry watch: ingrain passport-validity checks (6+ months) at Document Verification stage. Real OCR/storage connects via Supabase Storage later — never upload real passports until encrypted Supabase Storage is enabled.`;
     }
     case 'training': { const pd=productivityData();
       return `🎓 AI Training (CHRO Vikram)\n\nWorkload leaders:\n${pd.slice(0,5).map(x=>`• ${x.name}: ${x.done} done / ${x.open} open`).join('\n')||'• No task data yet.'}\n\nThis week's training topics:\n• Counselors: Poland employer-verification questions\n• Case officers: blocked-account receipt checks\n• Telecaller: 30-minute lead SLA role-play (WhatsApp)`;
@@ -681,7 +672,7 @@ function showClientProfile(c){
     <button class="btn btn-primary btn-small">＋ Record Payment</button>
   </form>
   <h4>📎 Candidate Documents</h4>
-  <label class="hint" style="text-transform:none;letter-spacing:0">Upload documents (demo stores file names only — connect Supabase Storage/MinIO for real encrypted storage):</label>
+  <label class="hint" style="text-transform:none;letter-spacing:0">Upload documents (file names only in this browser — connect Supabase Storage for real encrypted storage):</label>
   <input type="file" id="docUploadM" multiple class="full">
   <div id="uploadListM" class="hint">${(c.uploads||[]).map(u=>`• 📄 ${esc(u)}`).join('<br>')||'No documents uploaded yet.'}</div>
   <h4>🧵 Unified Timeline</h4>
@@ -912,9 +903,10 @@ function init(){
   $('#clientForm').onsubmit=e=>{ e.preventDefault(); const f=new FormData(e.target);
     const _paid0=Number(f.get('paid')||0);
     const c={id:uid(),name:f.get('name'),phone:normPhone(f.get('phone'))||f.get('phone'),email:f.get('email'),country:f.get('country'),visaType:f.get('visaType'),stage:f.get('stage'),fee:Number(f.get('fee')||0),paid:_paid0,docs:'New client — checklist to send',joined:new Date().toLocaleDateString('en-IN',{month:'short',year:'numeric'}),source:f.get('source')||'',agent:f.get('agent')||'',priority:f.get('priority')||'Normal',education:f.get('education')||'',experience:'',installments:_paid0?[{amount:_paid0,label:'Initial payment',remarks:'',receipt:''}]:[],timeline:[{text:'Candidate profile created',time:'Today'}]};
-    S.clients.unshift(c); audit('Client created', c.name+' • '+candidateId(c)+' • '+c.country);
+    S.clients.unshift(c); S.waChats=S.waChats||[]; if(c.phone && !S.waChats.some(w=>w.clientId===c.id)){ const _wch={id:uid(),clientId:c.id,name:c.name,phone:c.phone,preview:'New candidate',unread:0,messages:[]}; S.waChats.unshift(_wch); S.activeWaId=_wch.id; }
+    audit('Client created', c.name+' • '+candidateId(c)+' • '+c.country);
     S.tasks.unshift({id:uid(),title:`Welcome & counseling — ${c.name} (${c.country})`,assignee:'Riya Bhatt',priority:'High',due:'Today',status:'todo',note:'New client onboarding'});
-    save(); e.target.reset(); renderClients(); renderAllDash(); renderTasks();
+    save(); e.target.reset(); renderClients(); renderAllDash(); renderTasks(); renderWA();
     $('#emailClient').innerHTML=S.clients.map(x=>`<option value="${x.id}">${esc(x.name)} — ${esc(x.country)}</option>`).join('');
     toast(`🎉 ${c.name} added! Welcome task assigned to Riya Bhatt.`); addActivity('🧑‍🎓',`New client added: ${c.name} (${c.country} • ${c.visaType})`);
   };
@@ -933,7 +925,8 @@ function init(){
     audit('Vacancy added', f.get('role')+' • '+f.get('country')); save(); e.target.reset(); renderVacancies(); toast('💼 Vacancy added — use Match Candidates'); };
   // WhatsApp send
   $('#waForm').onsubmit=e=>{ e.preventDefault(); const txt=$('#waText').value.trim(); if(!txt) return;
-    const w=activeWa(); const client=S.clients.find(c=>c.id===w.clientId);
+    const w=activeWa(); if(!w){ toast('No chat yet — add a client in Clients CRM first, then open WhatsApp'); return; }
+    const client=S.clients.find(c=>c.id===w.clientId);
     pushTimeline(client, 'WhatsApp sent: '+txt.slice(0,70));
     w.messages.push({dir:'out',text:txt,time:new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})});
     w.preview=txt.slice(0,42); $('#waText').value=''; save(); renderWA();
@@ -945,7 +938,7 @@ function init(){
   $('#genEmailBtn').onclick=()=>{ updateEmailDraft(); toast('✨ Email drafted by AI — review before sending'); };
   $('#copyEmailBtn').onclick=()=>{ navigator.clipboard?.writeText(`Subject: ${$('#emailSubject').value}\n\n${$('#emailBody').value}`); toast('📋 Email copied'); };
   const _esb=$('#emailSummaryBtn'); if(_esb) _esb.onclick=()=>{ const tags={}; S.inbox.forEach(m=>tags[m.tag]=(tags[m.tag]||0)+1);
-    openModal(`<h3>📊 Daily Email Summary</h3><p class="body-text">${Object.entries(tags).map(([k,v])=>`• ${k}: ${v}`).join('\n')}\n\nUnanswered in demo inbox: ${S.inbox.length}\nAI triage: New Lead → Riya Bhatt (30-min SLA) • Appointment → Meera Nair • University/Employer → Visa Ops / Procurement\n\nTip: open any email → Create Task to convert it into tracked work.</p><div class="btn-row"><button class="btn btn-ghost" onclick="document.getElementById('modalBackdrop').classList.remove('show')">Close</button></div>`); };
+    openModal(`<h3>📊 Daily Email Summary</h3><p class="body-text">${Object.entries(tags).map(([k,v])=>`• ${k}: ${v}`).join('\n')}\n\nUnanswered in inbox: ${S.inbox.length}\nAI triage: New Lead → Riya Bhatt (30-min SLA) • Appointment → Meera Nair • University/Employer → Visa Ops / Procurement\n\nTip: open any email → Create Task to convert it into tracked work.</p><div class="btn-row"><button class="btn btn-ghost" onclick="document.getElementById('modalBackdrop').classList.remove('show')">Close</button></div>`); };
   $('#emailSubject').addEventListener('input', updateEmailDraft); $('#emailBody').addEventListener('input', ()=>{ const client=S.clients.find(c=>c.id===Number($('#emailClient').value)); $('#sendEmailBtn').href=`mailto:${client?.email||''}?subject=${encodeURIComponent($('#emailSubject').value)}&body=${encodeURIComponent($('#emailBody').value)}`; });
   updateEmailDraft();
 
@@ -965,7 +958,7 @@ function init(){
     audit('Campaign added', f.get('name')); save(); e.target.reset(); renderCampaignTracker(); toast('📈 Campaign tracked — CPL updated'); };
   // Finance
   $('#finForm').onsubmit=e=>{ e.preventDefault(); const f=new FormData(e.target);
-    const _amt=Number(f.get('amount')); S.transactions.unshift({id:uid(),type:f.get('type'),title:f.get('title'),amount:_amt,category:f.get('category')});
+    const _amt=Number(f.get('amount')); S.transactions.unshift({id:uid(),type:f.get('type'),title:f.get('title'),amount:_amt,category:f.get('category'),date:new Date().toISOString()});
     if(f.get('type')==='Expense'&&_amt>=50000&&S.settings.secPayments!==false) createApproval('Expense approval: '+f.get('title'),'CFO Priya Shah', inr(_amt)+' • '+f.get('category')+' — please review before processing.');
     audit('Transaction', f.get('type')+' '+inr(_amt)+' — '+f.get('title')); save(); e.target.reset(); renderFinance(); renderKPIs(); renderApprovals(); toast('💰 Transaction recorded'+(_amt>=50000&&f.get('type')==='Expense'?' — approval sent to Owner Queue':'')); };
 
@@ -995,7 +988,7 @@ function init(){
   $('#settingsForm').onsubmit=e=>{ e.preventDefault(); const f=new FormData(e.target);
     S.settings.company=f.get('company'); S.settings.phone=normPhone(f.get('phone'))||f.get('phone'); S.settings.email=f.get('email'); S.settings.city=f.get('city'); S.settings.address=f.get('address')||S.settings.address; S.settings.facebook=f.get('facebook')||S.settings.facebook; S.settings.instagram=f.get('instagram')||S.settings.instagram; S.settings.google=f.get('google')||S.settings.google;
     audit('Settings updated', f.get('company')||'Company'); save(); fillSettings(); renderWA(); toast('💾 Company settings saved'); };
-  $('#resetBtn').onclick=()=>{ if(confirm('Reset all demo data? Your added data will be cleared.')){ localStorage.removeItem(LS_KEY); location.reload(); } };
+  $('#resetBtn').onclick=()=>{ if(confirm('Reset ALL data and start fresh? This clears this browser copy (cloud snapshot unchanged).')){ localStorage.removeItem(LS_KEY); location.reload(); } };
   $('#saveAiBtn').onclick=()=>{ S.settings.aiProvider=$('#aiProvider').value; S.settings.aiKey=$('#aiKey').value.trim(); save(); renderFreeAiStatus(); toast('🤖 AI setting saved (key stays in your browser only)'); };
   $('#testAiBtn').onclick=async ()=>{ S.settings.aiProvider=$('#aiProvider').value; S.settings.aiKey=$('#aiKey').value.trim(); save();
     if(S.settings.aiProvider==='builtin'||(S.settings.aiProvider!=='ollama'&&!S.settings.aiKey)){ toast('✅ Built-in Engine test passed — ₹0, ready!'); return; }
